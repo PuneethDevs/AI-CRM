@@ -296,60 +296,8 @@ export default function VoXUSADashboardPage() {
             </div>
           </div>
 
-          {/* Heading */}
-          <div>
-            <h1 className="text-2xl font-bold text-[#101828] tracking-tight">Welcome to VoXUSA CRM</h1>
-            <p className="text-xs sm:text-sm text-[#475467] mt-1 font-normal">
-              Autonomous US Voice Operations powered by Riya: every inbound inquiry, lead qualification, and booked calendar demo in one place.
-            </p>
-          </div>
-
-          {/* ================= BIG US PHONE NUMBER CALL TEST BANNER ================= */}
-          <div className="bg-gradient-to-r from-[#111216] via-[#1A1C24] to-[#111216] border-2 border-[#F95724]/50 rounded-3xl p-6 sm:p-7 shadow-xl text-white flex flex-col lg:flex-row items-center justify-between gap-6 relative overflow-hidden">
-            <div className="space-y-1.5 text-center lg:text-left z-10">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F95724]/20 border border-[#F95724]/40 text-[#F95724] text-[11px] font-bold uppercase tracking-wider">
-                <span className="w-2 h-2 rounded-full bg-[#F95724] animate-ping"></span>
-                LIVE 24/7 US TELEPHONY GATEWAY · RIYA ACTIVE
-              </div>
-              <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-                Directly Call This Number to Test Live Call with Riya
-              </h2>
-              <p className="text-xs text-neutral-400 max-w-xl">
-                Dial directly from any US mobile phone or softphone. Riya answers immediately in her natural female voice, answers questions about our services, qualifies your inquiry, and syncs everything to this CRM.
-              </p>
-            </div>
-
-            {/* Big Words / Numbers Box */}
-            <div className="flex flex-col sm:flex-row items-center gap-3 z-10 shrink-0">
-              <a
-                href={`tel:${RIYA_US_PHONE_RAW}`}
-                className="flex items-center gap-3.5 bg-gradient-to-r from-[#EA580C] to-[#F97316] hover:opacity-95 text-white px-7 py-4 rounded-2xl shadow-lg shadow-orange-500/30 transition-all hover:scale-105 group"
-              >
-                <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
-                  <Phone className="w-5 h-5 animate-pulse text-white" />
-                </div>
-                <div className="text-left">
-                  <span className="text-[10px] uppercase font-bold text-orange-200 tracking-wider block">
-                    Direct Riya Vapi Line (USA)
-                  </span>
-                  <span className="font-mono text-2xl sm:text-3xl font-black tracking-wider block text-white drop-shadow">
-                    {RIYA_US_PHONE_FORMATTED}
-                  </span>
-                </div>
-              </a>
-
-              <button
-                onClick={() => {
-                  navigator.clipboard.writeText(RIYA_US_PHONE_FORMATTED);
-                  alert(`Copied Riya's US Number: ${RIYA_US_PHONE_FORMATTED} to clipboard!`);
-                }}
-                className="px-4 py-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-white transition-all"
-                title="Copy Number"
-              >
-                Copy Number
-              </button>
-            </div>
-          </div>
+          {/* ================= MEET YOUR AI RECEPTIONIST (ROTATING GLOBE HERO) ================= */}
+          <VoiceTester embedded />
 
           {/* ================= 6 STREAMLINED KPI CARDS ================= */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">

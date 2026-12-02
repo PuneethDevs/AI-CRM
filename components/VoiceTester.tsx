@@ -249,12 +249,14 @@ interface VoiceTesterProps {
   publicKey?: string;
   assistantId?: string;
   onClose?: () => void;
+  embedded?: boolean;
 }
 
 export default function VoiceTester({
   publicKey = process.env.NEXT_PUBLIC_VAPI_PUBLIC_KEY || "",
   assistantId = process.env.NEXT_PUBLIC_VAPI_ASSISTANT_ID || "",
   onClose,
+  embedded = false,
 }: VoiceTesterProps) {
   const [vapi, setVapi] = useState<Vapi | null>(null);
   const [selectedVoice, setSelectedVoice] = useState<VoiceOption>(VOICE_OPTIONS[0]);
@@ -411,7 +413,11 @@ export default function VoiceTester({
   };
 
   return (
-    <div className="relative w-full max-w-4xl rounded-3xl bg-[#13110E] border border-[#2A241B] p-6 sm:p-9 shadow-2xl text-white overflow-hidden">
+    <div
+      className={`relative w-full ${
+        embedded ? "" : "max-w-4xl"
+      } rounded-3xl bg-[#13110E] border border-[#2A241B] p-6 sm:p-9 shadow-2xl text-white overflow-hidden`}
+    >
       {/* Subtle warm ambient radial glow behind the globe */}
       <div
         className="pointer-events-none absolute -right-16 -top-16 h-96 w-96 rounded-full opacity-25 blur-3xl"
